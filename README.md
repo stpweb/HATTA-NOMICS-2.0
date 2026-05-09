@@ -1,6 +1,3 @@
-# HATTA-NOMICS-2.0
-Hatta-nomics 2.0 — kerangka ekonomi-politik Mohammad Hatta untuk Indonesia 2026–2076. Koperasi digital, kedaulatan data nasional, geoekonomi SDA, transisi hijau kerakyatan, dan demokrasi ekonomi di era AI. Jalan tengah antara kapitalisme liar dan kolektivisme ekstrem. © Coach Dhimas Sapto, CDCI 2026.
-
 # Hatta-nomics 2.0
 ### Kerangka Berpikir Kritis Mohammad Hatta untuk Era Digital & Geoekonomi Indonesia 2026–2076
 
@@ -88,13 +85,158 @@ hatta-nomics-2/
 
 ---
 
-## Cara Penggunaan
+## Cara Instalasi
 
-### Instalasi
+> **Kompatibilitas**: Hatta-nomics 2.0 mengikuti format [Agent Skills open standard](https://agentskills.io) yang diterbitkan Anthropic pada Desember 2025. Skill ini kompatibel dengan semua platform yang mengadopsi standar tersebut.
 
-1. Unduh file `hatta-nomics-2.skill`
-2. Buka Claude.ai → Settings → Skills → Install Skill
-3. Unggah file `.skill`
+### Platform yang Didukung
+
+| Platform | Status | Metode Instalasi |
+|---|---|---|
+| **Claude.ai** (Pro/Max/Team/Enterprise) | ✅ Penuh | Upload via Settings |
+| **Claude Code** | ✅ Penuh | CLI atau manual |
+| **Claude Desktop** | ✅ Penuh | Manual copy |
+| **OpenAI Codex CLI** | ✅ Kompatibel | Manual copy |
+| **Cursor** | ✅ Kompatibel | Manual copy |
+| **Gemini CLI** | 🔄 Sebagian | Manual copy |
+
+---
+
+### Metode 1: Claude.ai (Paling Mudah)
+
+Untuk pengguna Claude.ai berlangganan Pro, Max, Team, atau Enterprise.
+
+**Prasyarat:** Aktifkan Code Execution di `Settings → Capabilities → Code Execution`
+
+**Langkah:**
+
+1. Unduh file `hatta-nomics-2.skill` dari halaman [Releases](../../releases)
+2. Buka [claude.ai](https://claude.ai) dan masuk ke akun Anda
+3. Klik ikon profil → **Settings → Capabilities → Skills**
+4. Klik **Install Skill** dan unggah file `hatta-nomics-2.skill`
+5. Verifikasi: mulai percakapan baru dan ketik:
+   ```
+   Jelaskan pemikiran Hatta tentang koperasi sebagai sokoguru ekonomi nasional
+   ```
+   Jika skill aktif, respons akan menggunakan kerangka Hatta-nomics 2.0.
+
+> **Organisasi (Team/Enterprise):** Admin dapat mendeploy skill ini untuk seluruh workspace melalui `Settings → Organization → Skills`.
+
+---
+
+### Metode 2: Claude Code (Via Terminal)
+
+Untuk pengguna Claude Code di terminal.
+
+**Prasyarat:** Claude Code terinstal. Cek dengan:
+```bash
+claude --version
+```
+Jika belum terinstal, ikuti panduan di [claude.ai/code](https://claude.ai/code).
+
+**Instalasi Personal** (tersedia di semua project Anda):
+```bash
+# Buat direktori skills jika belum ada
+mkdir -p ~/.claude/skills
+
+# Unduh dan ekstrak skill
+curl -L https://github.com/[username]/hatta-nomics-2/releases/latest/download/hatta-nomics-2.skill \
+  -o hatta-nomics-2.skill
+
+unzip hatta-nomics-2.skill -d ~/.claude/skills/hatta-nomics-2
+```
+
+**Instalasi Per-Project** (hanya aktif di satu repo, bisa di-commit):
+```bash
+# Dari root direktori project Anda
+mkdir -p .claude/skills
+
+unzip hatta-nomics-2.skill -d .claude/skills/hatta-nomics-2
+
+# Opsional: commit ke repo agar rekan tim mendapatkan skill yang sama
+git add .claude/skills/
+git commit -m "Add Hatta-nomics 2.0 skill"
+```
+
+**Verifikasi:**
+```bash
+# Restart Claude Code lalu jalankan
+/skills
+```
+Cari `hatta-nomics-2` di daftar skill yang termuat.
+
+---
+
+### Metode 3: Instalasi Manual (Claude Desktop & Platform Lain)
+
+Untuk Claude Desktop, OpenAI Codex CLI, Cursor, atau platform lain yang mendukung Agent Skills standard.
+
+**Langkah:**
+
+```bash
+# 1. Unduh dan ekstrak
+unzip hatta-nomics-2.skill -d hatta-nomics-2
+
+# 2. Salin ke direktori yang sesuai dengan platform Anda:
+
+# Claude Desktop
+cp -r hatta-nomics-2 ~/Library/Application\ Support/Claude/skills/   # macOS
+cp -r hatta-nomics-2 %APPDATA%\Claude\skills\                        # Windows
+cp -r hatta-nomics-2 ~/.config/Claude/skills/                        # Linux
+
+# OpenAI Codex CLI
+cp -r hatta-nomics-2 ~/.codex/skills/
+
+# Cursor
+cp -r hatta-nomics-2 ~/.cursor/skills/
+
+# 3. Restart aplikasi Anda
+```
+
+---
+
+### Metode 4: Clone Langsung dari GitHub
+
+```bash
+# Clone seluruh repository
+git clone https://github.com/[username]/hatta-nomics-2.git
+
+# Salin folder skill ke lokasi yang sesuai (ganti TARGET sesuai platform)
+cp -r hatta-nomics-2/hatta-nomics-2 TARGET
+
+# Contoh untuk Claude Code (personal):
+cp -r hatta-nomics-2/hatta-nomics-2 ~/.claude/skills/hatta-nomics-2
+```
+
+Keuntungan metode ini: Anda dapat menarik pembaruan terbaru kapan saja dengan `git pull`.
+
+---
+
+### Pemecahan Masalah
+
+**Skill tidak muncul setelah instalasi**
+Pastikan Claude Code di-restart setelah instalasi. Skill dimuat saat startup, bukan secara dinamis.
+
+**Konflik dengan skill lain**
+Jika ada nama tool yang bentrok, Anda dapat mengedit file SKILL.md langsung karena formatnya adalah Markdown biasa.
+
+**Memperbarui skill**
+Hapus folder lama lalu ulangi instalasi:
+```bash
+rm -rf ~/.claude/skills/hatta-nomics-2
+# Ulangi langkah instalasi
+```
+
+**Menghapus/menonaktifkan sementara**
+```bash
+# Hapus permanen
+rm -rf ~/.claude/skills/hatta-nomics-2
+
+# Nonaktifkan sementara (ganti nama dengan underscore)
+mv ~/.claude/skills/hatta-nomics-2 ~/.claude/skills/_hatta-nomics-2
+```
+
+---
 
 ### Contoh Pertanyaan yang Mengaktifkan Skill
 
